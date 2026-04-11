@@ -4,7 +4,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.get("/", (req, res) => {
-  res.status(200).json({ status: "ok", message: "Hello World Version 1"});
+  res.status(200).json({ status: "ok", message: "Github Action CI/CD Pipeline"});
 });
 
 app.get("/health", (req, res) => {
