@@ -1,0 +1,20 @@
+name : CI/CD Pipeline
+
+on : 
+  push :
+    branches: [master]
+
+jobs :
+  build:
+    runs-on: self-hosted
+    
+    steps: 
+    - name: Install dependencies
+      run: npm install
+    
+    - name: Run tests
+      run: npm test
+    
+    - name: Start server
+      run: npm run start
+  
