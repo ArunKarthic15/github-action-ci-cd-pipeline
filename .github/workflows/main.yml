@@ -14,7 +14,7 @@ jobs:
 
       - name: Deploy
         run: |
-          rsync -av --delete ./ /home/ubuntu/app/github-action-ci-cd/
-          cd /home/ubuntu/app/github-action-ci-cd
+          rsync -av --delete ./ /home/ubuntu/github-action-ci-cd-pipeline/
+          cd /home/ubuntu/github-action-ci-cd-pipeline
           npm i
           pm2 restart app
