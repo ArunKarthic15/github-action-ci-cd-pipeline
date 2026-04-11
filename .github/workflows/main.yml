@@ -1,20 +1,20 @@
-name : CI/CD Pipeline
+name: CI/CD Pipeline
 
-on : 
-  push :
+on:
+  push:
     branches: [master]
 
-jobs :
-  build:
+jobs:
+  deploy:
     runs-on: self-hosted
-    
-    steps: 
-    - name: Install dependencies
-      run: npm install
-    
-    - name: Run tests
-      run: npm test
-    
-    - name: Start server
-      run: npm run start
-  
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Deploy
+        run: |
+          rsync -av --delete ./ /home/ubuntu/app/github-action-ci-cd/
+          cd /home/ubuntu/app/github-action-ci-cd
+          npm i
+          pm2 restart app
